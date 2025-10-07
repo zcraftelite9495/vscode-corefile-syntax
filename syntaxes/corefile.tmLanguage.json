@@ -1,0 +1,178 @@
+{
+    "scopeName": "source.corefile",
+    "name": "CoreDNS Corefile",
+    "fileTypes": [
+        "corefile"
+    ],
+    "patterns": [
+        {
+            "include": "#comment"
+        },
+        {
+            "include": "#zone-block"
+        },
+        {
+            "include": "#plugin-block"
+        },
+        {
+            "include": "#plugin-line"
+        }
+    ],
+    "repository": {
+        "comment": {
+            "patterns": [
+                {
+                    "match": "#.*$",
+                    "name": "comment.line.number-sign.corefile"
+                }
+            ]
+        },
+        "zone-block": {
+            "begin": "^\\s*([^\\s\\{]+)(?:\\s*:\\s*(\\d+))?\\s*\\{",
+            "beginCaptures": {
+                "1": { "name": "entity.name.section.zone.corefile" },
+                "2": { "name": "constant.numeric.port.corefile" },
+                "0": { "name": "punctuation.section.block.begin.corefile" }
+            },
+            "end": "\\}",
+            "endCaptures": {
+                "0": { "name": "punctuation.section.block.end.corefile" }
+            },
+            "name": "meta.block.zone.corefile",
+            "patterns": [
+                { "include": "#comment" },
+                { "include": "#plugin-line" },
+                { "include": "#plugin-block" },
+                { "include": "#hosts-entries" }
+            ]
+        },
+        "plugin-block": {
+            "begin": "^\\s*([a-zA-Z0-9_\\-]+)(?:\\s+([^\\{\\n]+?))?\\s*\\{",
+            "beginCaptures": {
+                "1": { "name": "support.function.plugin.corefile" },
+                "2": { "name": "variable.parameter.plugin-args.corefile" },
+                "0": { "name": "punctuation.section.block.begin.corefile" }
+            },
+            "end": "\\}",
+            "endCaptures": {
+                "0": { "name": "punctuation.section.block.end.corefile" }
+            },
+            "name": "meta.block.plugin.corefile",
+            "patterns": [
+                { "include": "#comment" },
+                { "include": "#plugin-line" },
+                { "include": "#hosts-entries" },
+                { "include": "#ip-and-ports" },
+                { "include": "#strings" }
+            ]
+        },
+        "plugin-line": {
+            "begin": "^\\s*([a-zA-Z0-9_\\-]+)\\b",
+            "beginCaptures": {
+                "1": { "name": "support.function.plugin.corefile" },
+                "0": { "name": "punctuation.terminator.plugin.corefile" }
+            },
+            "end": "(?=$|\\n)",
+            "name": "meta.plugin.line.corefile",
+            "patterns": [
+                { "include": "#comment" },
+                { "include": "#ip-and-ports" },
+                { "include": "#domain-and-dot" },
+                { "include": "#numbers" },
+                { "include": "#strings" },
+                {
+                    "match": "\\b(fallthrough|reload|bind|root|policy|qps|max_concurrent|ttl|class)\\b",
+                    "name": "keyword.control.corefile"
+                }
+            ]
+        },
+        "hosts-entries": {
+            "patterns": [
+                {
+                    "begin": "^\\s*(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){3}|\\[[0-9a-fA-F:]+\\]|[0-9a-fA-F:]+)(?:/\\d{1,2})?(?:\\s+)",
+                    "beginCaptures": {
+                        "0": { "name": "meta.hosts.entry.leading.corefile" }
+                    },
+                    "end": "(?=$|\\n)",
+                    "name": "meta.hosts.entry.corefile",
+                    "patterns": [
+                        {
+                            "match": "\\b[\\w.-]+\\b",
+                            "name": "string.unquoted.hostname.corefile"
+                        },
+                        { "include": "#comment" }
+                    ]
+                }
+            ]
+        },
+        "ip-and-ports": {
+            "patterns": [
+                {
+                    "match": "(?<![0-9A-Za-z_\\-\\.])(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){3}(?:/\\d{1,2})?(?::\\d{1,5})?(?![0-9A-Za-z_\\-\\.])",
+                    "name": "constant.numeric.ipv4.corefile"
+                },
+                {
+                    "match": "(?<![0-9A-Za-z_\\-\\.])\\[[0-9a-fA-F:\\.]+\\](?::\\d{1,5})?(?![0-9A-Za-z_\\-\\.])",
+                    "name": "constant.numeric.ipv6.corefile"
+                },
+                {
+                    "match": "(?<![0-9A-Za-z_\\-\\.])[0-9a-fA-F:]{3,}(?::\\d{1,5})?(?![0-9A-Za-z_\\-\\.])",
+                    "name": "constant.numeric.ipv6.simple.corefile"
+                },
+                {
+                    "match": "(?<![0-9A-Za-z_\\-\\.])(?::\\d{1,5})(?![0-9A-Za-z_\\-\\.])",
+                    "name": "constant.numeric.port-only.corefile"
+                },
+                {
+                    "match": "\\b\\d+\\b",
+                    "name": "constant.numeric.decimal.corefile"
+                }
+            ]
+        },
+        "domain-and-dot": {
+            "patterns": [
+                {
+                    "match": "\\b\\.\\b",
+                    "name": "constant.language.root-dot.corefile"
+                },
+                {
+                    "match": "\\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])?)(?:\\.(?:[a-zA-Z0-9\\-]{1,63}))*\\b",
+                    "name": "entity.name.domain.corefile"
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "match": "\\b\\d+\\b",
+                    "name": "constant.numeric.decimal.corefile"
+                }
+            ]
+        },
+        "strings": {
+            "patterns": [
+                {
+                    "begin": "\"",
+                    "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.corefile" } },
+                    "end": "\"",
+                    "endCaptures": { "0": { "name": "punctuation.definition.string.end.corefile" } },
+                    "name": "string.quoted.double.corefile",
+                    "patterns": [
+                        {
+                            "match": "\\\\.",
+                            "name": "constant.character.escape.corefile"
+                        }
+                    ]
+                },
+                {
+                    "begin": "'",
+                    "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.corefile" } },
+                    "end": "'",
+                    "endCaptures": { "0": { "name": "punctuation.definition.string.end.corefile" } },
+                    "name": "string.quoted.single.corefile"
+                }
+            ]
+        }
+    },
+    "uuid": "1f7f9e0a-6b0c-4b9e-9a3b-4f8f2cbe7a6d"
+}

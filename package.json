@@ -1,0 +1,46 @@
+{
+    "name": "corefile-syntax",
+    "displayName": "CoreDNS Corefile Syntax Highlighting",
+    "description": "Syntax highlighting and basic language support for CoreDNS Corefiles.",
+    "version": "1.0.0",
+    "publisher": "zcraftelite",
+    "author": {
+        "name": "zcraftelite"
+    },
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/zcraftelite9495/vscode-corefile-syntax"
+    },
+    "license": "MIT",
+    "contributes": {
+        "languages": [
+            {
+                "id": "corefile",
+                "aliases": ["Corefile", "corefile"],
+                "extensions": [".corefile"],
+                "filenames": ["Corefile"],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "corefile",
+                "scopeName": "source.corefile",
+                "path": "./syntaxes/corefile.tmLanguage.json"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "echo 'No build step required'",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "vsce": "^2.15.0"
+    }
+}
